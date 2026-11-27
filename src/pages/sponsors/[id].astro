@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RobotTile from '../../components/RobotTile.astro';
+import { sourceOf } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const sponsors = await getCollection('sponsors');
+  return sponsors.map((sponsor) => ({ params: { id: sponsor.id }, props: { sponsor } }));
+}
+
+const { sponsor } = Astro.props;
+const { Content } = await render(sponsor);
+const robots = (await getEntries(sponsor.data.funded)).sort((a, b) => (a.data.year ?? 0) - (b.data.year ?? 0));
+---
+<Base title={sponsor.data.name} editPath={sourceOf(sponsor)}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/sponsors/">Sponsors</a> ›</nav>
+  <h1>{sponsor.data.name}</h1>
+  {sponsor.data.level && <p class="lede">{sponsor.data.level} sponsor</p>}
+  <div class="split">
+    <div class="prose">
+      <Content />
+      {sponsor.data.url && <p><a href={sponsor.data.url}>Visit {sponsor.data.name}'s website</a></p>}
+    </div>
+    <aside class="aside">
+      {sponsor.data.logo && <div class="card" style="background:#fff"><img src={sponsor.data.logo} alt={`${sponsor.data.name} logo`} /></div>}
+    </aside>
+  </div>
+  {robots.length > 0 && (
+    <>
+      <h2>Robots {sponsor.data.name} helped build</h2>
+      <div class="grid">{robots.map((robot) => <RobotTile robot={robot} />)}</div>
+    </>
+  )}
+</Base>

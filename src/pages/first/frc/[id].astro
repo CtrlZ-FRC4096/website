@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import RobotTile from '../../../components/RobotTile.astro';
+import { sourceOf } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const seasons = await getCollection('seasons');
+  return seasons.map((season) => ({ params: { id: season.id }, props: { season } }));
+}
+
+const { season } = Astro.props;
+const { Content } = await render(season);
+const robots = (await getCollection('robots')).filter((r) => r.data.season?.id === season.id);
+const title = `${season.data.title} (${season.data.year})`;
+---
+<Base title={title} editPath={sourceOf(season)}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/first/frc/">Seasons</a> ›</nav>
+  <h1>{title}</h1>
+  <div class="split">
+    <div class="prose">
+      <Content />
+      {season.data.video && (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${season.data.video}`}
+          title={`${season.data.title} game animation`}
+          loading="lazy"
+          allowfullscreen
+        />
+      )}
+    </div>
+    <aside class="aside">
+      {season.data.logo && <div class="card"><img src={season.data.logo} alt={`${season.data.title} logo`} /></div>}
+    </aside>
+  </div>
+  {robots.length > 0 && (
+    <>
+      <h2>Our robot</h2>
+      <div class="grid">{robots.map((robot) => <RobotTile robot={robot} />)}</div>
+    </>
+  )}
+</Base>

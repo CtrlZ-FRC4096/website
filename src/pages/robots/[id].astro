@@ -1,0 +1,33 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { sourceOf, sponsorsInOrder } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const robots = await getCollection('robots');
+  return robots.map((robot) => ({ params: { id: robot.id }, props: { robot } }));
+}
+
+const { robot } = Astro.props;
+const { Content } = await render(robot);
+const season = robot.data.season ? await getEntry(robot.data.season) : undefined;
+const sponsors = (await sponsorsInOrder()).filter((s) => s.data.funded.some((r) => r.id === robot.id));
+---
+<Base title={robot.data.name} description={robot.data.tagline} editPath={sourceOf(robot)}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/robots/">Robots</a> ›</nav>
+  <h1>{robot.data.name}</h1>
+  {robot.data.tagline && <p class="lede">{robot.data.tagline}</p>}
+  <div class="split">
+    <div class="prose"><Content /></div>
+    <aside class="aside">
+      {robot.data.image && <img src={robot.data.image} alt={`${robot.data.name}, Ctrl-Z's robot`} />}
+      <dl class="facts">
+        {robot.data.year && <><dt>Year</dt><dd>{robot.data.year}</dd></>}
+        {season && <><dt>Game</dt><dd><a href={`/first/frc/${season.id}/`}>{season.data.title}</a></dd></>}
+        {sponsors.length > 0 && (
+          <><dt>Funded by</dt><dd>{sponsors.map((s, i) => <>{i > 0 && ', '}<a href={`/sponsors/${s.id}/`}>{s.data.name}</a></>)}</dd></>
+        )}
+      </dl>
+    </aside>
+  </div>
+</Base>

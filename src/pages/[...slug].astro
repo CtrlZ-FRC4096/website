@@ -1,0 +1,48 @@
+---
+// Every ordinary page in src/content/pages/. Robots, seasons and sponsors
+// have their own templates, and so do the pages that list them.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { sourceOf } from '../lib/content';
+
+export async function getStaticPaths() {
+  const HAS_OWN_TEMPLATE = ['robots', 'sponsors', 'first/frc'];
+  const pages = await getCollection('pages');
+  return pages
+    .filter((p) => !HAS_OWN_TEMPLATE.includes(p.id))
+    .map((page) => ({ params: { slug: page.id }, props: { page, pages } }));
+}
+
+const { page, pages } = Astro.props;
+const { Content } = await render(page);
+
+// Pages one level below this one, listed at the bottom (like the old site did).
+const children = pages
+  .filter((p) => p.id.startsWith(page.id + '/') && !p.id.slice(page.id.length + 1).includes('/'))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+if (page.id === 'first') children.push({ id: 'first/frc', data: { title: 'FRC seasons' } } as (typeof pages)[number]);
+
+// Breadcrumbs from the parent folders.
+const parts = page.id.split('/');
+const crumbs = parts.slice(0, -1).map((_, i) => {
+  const id = parts.slice(0, i + 1).join('/');
+  return { href: `/${id}/`, title: pages.find((p) => p.id === id)?.data.title ?? id };
+});
+---
+<Base title={page.data.title} description={page.data.description} editPath={sourceOf(page)}>
+  {crumbs.length > 0 && (
+    <nav class="crumbs" aria-label="Breadcrumb">
+      {crumbs.map((c) => <><a href={c.href}>{c.title}</a> › </>)}
+    </nav>
+  )}
+  <h1>{page.data.title}</h1>
+  <div class="prose">
+    <Content />
+    {children.length > 0 && (
+      <>
+        <h2>In this section</h2>
+        <ul>{children.map((c) => <li><a href={`/${c.id}/`}>{c.data.title}</a></li>)}</ul>
+      </>
+    )}
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import RobotTile from '../../components/RobotTile.astro';
+import { robotsNewestFirst, sourceOf } from '../../lib/content';
+
+const intro = (await getEntry('pages', 'robots'))!;
+const { Content } = await render(intro);
+const robots = await robotsNewestFirst();
+---
+<Base title={intro.data.title} editPath={sourceOf(intro)}>
+  <h1>{intro.data.title}</h1>
+  <div class="prose lede"><Content /></div>
+  <div class="grid">
+    {robots.map((robot) => <RobotTile robot={robot} />)}
+  </div>
+</Base>

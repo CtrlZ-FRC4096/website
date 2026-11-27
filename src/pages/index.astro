@@ -1,0 +1,64 @@
+---
+// The home page. News and the intro text live in src/content/home.md.
+import Base from '../layouts/Base.astro';
+import RobotTile from '../components/RobotTile.astro';
+import { Content, frontmatter } from '../content/home.md';
+import { robotsNewestFirst, sponsorsInOrder } from '../lib/content';
+
+const robots = (await robotsNewestFirst()).slice(0, 4);
+const sponsors = (await sponsorsInOrder()).filter((s) => s.data.logo);
+---
+<Base title="Home" editPath="src/content/home.md">
+  <section class="hero card">
+    {frontmatter.hero && <img src={frontmatter.hero} alt="Ctrl-Z students with their robot" />}
+    <div class="hero-text">
+      <h1>We build robots. <span>And the people who build them.</span></h1>
+      <p>Ctrl-Z is <i>FIRST</i> Robotics Competition Team 4096, a community team of high school students from Champaign-Urbana, Illinois, and 2023 world champions.</p>
+      <p class="ctas">
+        <a class="btn" href="/about/join/">Join the team</a>
+        <a class="btn ghost" href="/sponsors/">Support us</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="home-cols">
+    <div class="prose"><Content /></div>
+    <aside>
+      <h2>Our robots</h2>
+      <div class="grid">{robots.map((robot) => <RobotTile robot={robot} />)}</div>
+      <p><a href="/robots/">See every robot →</a></p>
+    </aside>
+  </div>
+
+  <section class="sponsor-strip">
+    <h2>Thank you to our sponsors</h2>
+    <div class="logos">
+      {sponsors.map((s) => <a href={`/sponsors/${s.id}/`}><img src={s.data.logo} alt={s.data.name} loading="lazy" /></a>)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; margin: -8px 0 40px; background: var(--blue); color: #fff; border: 0; }
+  .hero img { display: block; width: 100%; height: clamp(320px, 52vw, 520px); object-fit: cover; }
+  .hero-text {
+    position: absolute; inset: auto 0 0 0; padding: 32px clamp(16px, 4vw, 40px);
+    background: linear-gradient(to top, hsl(212 100% 12% / 0.92), hsl(212 100% 12% / 0.55) 70%, transparent);
+  }
+  .hero h1 { max-width: 22ch; margin: 0 0 0.5rem; }
+  .hero h1 span { color: #ffb36b; display: block; }
+  .hero p { max-width: 46rem; margin: 0 0 1rem; font-size: 1.1rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 640px) {
+    .hero-text { position: static; background: var(--blue); }
+    .hero img { height: 240px; }
+  }
+  .home-cols { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+  .home-cols aside h2:first-child { margin-top: 0; }
+  .home-cols aside .grid { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .home-cols { grid-template-columns: minmax(0, 1fr); } }
+  .sponsor-strip { margin-top: 48px; }
+  .logos { display: flex; flex-wrap: wrap; gap: 16px; }
+  .logos a { flex: 1 1 160px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; display: grid; place-items: center; }
+  .logos img { max-height: 64px; width: auto; object-fit: contain; }
+</style>

@@ -1,0 +1,28 @@
+---
+// A list of every page, built automatically.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { robotsNewestFirst, seasonsNewestFirst, sponsorsInOrder } from '../lib/content';
+
+const pages = (await getCollection('pages')).sort((a, b) => a.id.localeCompare(b.id));
+const robots = await robotsNewestFirst();
+const seasons = await seasonsNewestFirst();
+const sponsors = await sponsorsInOrder();
+const depth = (id: string) => id.split('/').length - 1;
+---
+<Base title="All pages">
+  <h1>All pages</h1>
+  <div class="prose">
+    <h2>Pages</h2>
+    <ul>
+      <li><a href="/">Home</a></li>
+      {pages.map((p) => <li style={`margin-left:${depth(p.id) * 1.25}rem`}><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+    </ul>
+    <h2>Robots</h2>
+    <ul>{robots.map((r) => <li><a href={`/robots/${r.id}/`}>{r.data.name}</a>{r.data.year && ` (${r.data.year})`}</li>)}</ul>
+    <h2>Seasons</h2>
+    <ul>{seasons.map((s) => <li><a href={`/first/frc/${s.id}/`}>{s.data.title} ({s.data.year})</a></li>)}</ul>
+    <h2>Sponsors</h2>
+    <ul>{sponsors.map((s) => <li><a href={`/sponsors/${s.id}/`}>{s.data.name}</a></li>)}</ul>
+  </div>
+</Base>

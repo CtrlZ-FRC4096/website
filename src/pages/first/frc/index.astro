@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { seasonsNewestFirst, sourceOf } from '../../../lib/content';
+
+const intro = (await getEntry('pages', 'first/frc'))!;
+const { Content } = await render(intro);
+const seasons = await seasonsNewestFirst();
+---
+<Base title="FRC Seasons" editPath={sourceOf(intro)}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/first/"><i>FIRST</i></a> ›</nav>
+  <h1>FRC Seasons</h1>
+  <p class="lede">Every January <i>FIRST</i> announces a new game. Here are the ones Ctrl-Z has played.</p>
+  <div class="grid">
+    {seasons.map((s) => (
+      <a class="tile card" href={`/first/frc/${s.id}/`}>
+        <div class="pic contain">{s.data.logo && <img src={s.data.logo} alt="" loading="lazy" />}</div>
+        <div class="txt"><span class="year">{s.data.year}</span><b>{s.data.title}</b></div>
+      </a>
+    ))}
+  </div>
+  <div class="prose">
+    <h2>About the <i>FIRST</i> Robotics Competition</h2>
+    <Content />
+  </div>
+</Base>

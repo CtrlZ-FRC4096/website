@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { sourceOf, sponsorsInOrder } from '../../lib/content';
+
+const intro = (await getEntry('pages', 'sponsors'))!;
+const { Content } = await render(intro);
+const sponsors = await sponsorsInOrder();
+---
+<Base title={intro.data.title} editPath={sourceOf(intro)}>
+  <h1>{intro.data.title}</h1>
+  <div class="grid" style="margin-bottom: 32px">
+    {sponsors.map((s) => (
+      <a class="tile card" href={`/sponsors/${s.id}/`}>
+        <div class="pic contain">{s.data.logo && <img src={s.data.logo} alt="" loading="lazy" />}</div>
+        <div class="txt">{s.data.level && <span class="year">{s.data.level}</span>}<b>{s.data.name}</b></div>
+      </a>
+    ))}
+  </div>
+  <div class="prose"><Content /></div>
+</Base>
