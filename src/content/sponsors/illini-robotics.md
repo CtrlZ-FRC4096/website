@@ -1,5 +1,5 @@
 ---
-order: 17
+order: 18
 name: "Illini Robotics"
 url: "http://illinirobotics.org/"
 logo: "/images/illini_robotics.png"
