@@ -2,9 +2,10 @@
    Use these variables instead of writing new colours. */
 :root {
   color-scheme: light dark;
-  --bg: hsl(28 90% 93%);
+  /* Team orange, behind every page in light and dark mode. Pages sit on a --surface panel on top of it. */
+  --bg: #f47f24;
   --surface: hsl(0 0% 100%);
-  --line: hsl(28 45% 82%);
+  --line: hsl(214 16% 86%);
   --ink: hsl(218 30% 13%);
   --muted: hsl(216 12% 40%);
   --blue: #0058a9;
@@ -24,7 +25,6 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: hsl(24 30% 9%);
     --surface: hsl(220 13% 12%);
     --line: hsl(220 10% 26%);
     --ink: hsl(214 20% 92%);
@@ -95,7 +95,12 @@ img { max-width: 100%; height: auto; }
 }
 
 /* ---------- page parts ---------- */
-.page { padding-top: 32px; padding-bottom: 56px; }
+.page {
+  background: var(--surface); border-radius: var(--radius-lg);
+  width: calc(100% - 24px); margin: 24px auto 40px; padding: 32px 20px 48px;
+  box-shadow: 0 2px 16px hsl(20 70% 20% / 0.2);
+}
+@media (min-width: 900px) { .page { padding: 40px 40px 56px; } }
 .crumbs { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
 .crumbs a { color: var(--muted); }
 .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
@@ -145,7 +150,7 @@ img { max-width: 100%; height: auto; }
 .edit a { color: var(--muted); }
 
 /* ---------- footer ---------- */
-.site-footer { background: var(--surface); border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.95rem; }
+.site-footer { background: var(--surface); padding: 28px 0; color: var(--muted); font-size: 0.95rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
 .site-footer a { color: var(--muted); }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
