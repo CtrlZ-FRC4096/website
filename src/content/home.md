@@ -1,10 +1,6 @@
 ---
 hero: "/images/dsc01629.jpg"
 ---
-## SYRA Summer STEM camp 2024!
-
-This summer our team is once again running SYRA - Summer Youth Robotics Academy! It's for area students going into grades 4-7, and will be held July 29 through August 2 from 10 AM to 3 PM at the Champaign Public Library. For more details and the registration link, see our [SYRA page](/syra/).
-
 ## Ctrl-Z Wins the FIRST Championship!
 
 In April 2023, Ctrl-Z 4096 traveled to Houston, Texas for the FIRST Championship. There they competed with 600 FRC teams from 59 countries, in front of 50,000 people. Our team was on the alliance that took Hopper Division and then won Einstein finals to become the 2023 world champions!
@@ -25,7 +21,7 @@ Our community is so excited about our 2023 season! Here are some news pieces abo
 
 Ctrl-Z is *FIRST* Robotics Competition Team 4096. We are a community team of high school students dedicated to spreading awareness of STEM opportunities across the Champaign-Urbana, Illinois area and beyond. We also build some pretty amazing robots!
 
-Founded in 2011, we are an award-winning team and compete across the midwest every spring.  In the summer and fall months, we focus on community outreach, fundraising, and running our summer camp programs for young students.
+Founded in 2011, we are an award-winning team and compete across the midwest every spring.  In the summer and fall months, we focus on community outreach and fundraising.
 
 ## Want to Join Ctrl-Z?
 

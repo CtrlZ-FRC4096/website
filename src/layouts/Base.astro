@@ -18,10 +18,11 @@ const menu = [
   { href: '/about/', label: 'About' },
   { href: '/robots/', label: 'Robots' },
   { href: '/first/frc/', label: 'Seasons' },
-  { href: '/syra/', label: 'SYRA camp' },
   { href: '/resources/', label: 'Resources' },
   { href: '/sponsors/', label: 'Sponsors' },
   { href: '/contact/', label: 'Contact' },
+  { href: 'https://wiki.team4096.org/', label: 'Wiki' },
+  { href: 'https://app.team4096.org/', label: 'Team app' },
 ];
 const DONATE = 'https://squareup.com/market/illini-robotics';
 const REPO = 'https://github.com/CtrlZ-FRC4096/website';
@@ -79,7 +80,10 @@ const isCurrent = (href: string) => here === href || (href !== '/' && here.start
         <ul>
           <li><a href="mailto:contact@team4096.org">contact@team4096.org</a></li>
           <li><a href="/about/join/">Join the team</a></li>
+          <li><a href="https://wiki.team4096.org/">Team wiki</a></li>
+          <li><a href="https://app.team4096.org/">Team app</a></li>
           <li><a href="https://github.com/CtrlZ-FRC4096">GitHub</a></li>
+          <li><a href="/syra/">SYRA camp archive</a></li>
           <li><a href="https://www.thebluealliance.com/team/4096">The Blue Alliance</a></li>
           <li><a href="/sitemap/">All pages</a></li>
         </ul>
