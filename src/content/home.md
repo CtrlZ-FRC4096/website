@@ -1,5 +1,18 @@
 ---
-hero: "/images/dsc01629.jpg"
+# Pictures for the home page slideshow, shown in this order. To add one, put
+# the picture in public/images/ and add three lines like the ones below.
+# "alt" says what the picture shows, for people who can't see it.
+# "focus" (optional) is which part to keep in view when it is cropped:
+# "center top", "center 30%", "left center" and so on.
+hero:
+  - image: "/images/dsc01629.jpg"
+    alt: "Ctrl-Z students in team shirts walking out at a competition"
+  - image: "/images/2026-winners.jpg"
+    alt: "The Ctrl-Z team in orange shirts and medals, holding a 2026 FIRST Robotics Competition winner banner"
+    focus: "center 30%"
+  - image: "/images/2026-match.jpg"
+    alt: "Ctrl-Z's 2026 robot, full of yellow balls, shooting during a Rebuilt match"
+    focus: "center 75%"
 ---
 ## Ctrl-Z Wins the FIRST Championship!
 

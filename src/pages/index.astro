@@ -7,10 +7,33 @@ import { robotsNewestFirst, sponsorsInOrder } from '../lib/content';
 
 const robots = (await robotsNewestFirst()).slice(0, 4);
 const sponsors = await sponsorsInOrder();
+
+// Slideshow pictures from home.md: a list of { image, alt, focus? }.
+type Slide = { image: string; alt?: string; focus?: string };
+const raw: string | Slide[] | undefined = frontmatter.hero;
+const slides: Slide[] = !raw ? [] : typeof raw === 'string' ? [{ image: raw }] : raw;
 ---
 <Base title="Home" editPath="src/content/home.md">
-  <section class="hero card">
-    {frontmatter.hero && <img src={frontmatter.hero} alt="Ctrl-Z students with their robot" />}
+  <section class="hero card" aria-roledescription="slideshow" aria-label="Team photos">
+    <div class="slides">
+      {slides.map((s, i) => (
+        <img
+          class={i === 0 ? 'slide on' : 'slide'}
+          src={s.image}
+          alt={s.alt ?? 'Ctrl-Z team photo'}
+          style={s.focus ? `object-position: ${s.focus}` : undefined}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          aria-hidden={i === 0 ? undefined : 'true'}
+        />
+      ))}
+    </div>
+    {slides.length > 1 && (
+      <div class="dots">
+        {slides.map((s, i) => (
+          <button type="button" class={i === 0 ? 'dot on' : 'dot'} aria-label={`Show photo ${i + 1} of ${slides.length}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+        ))}
+      </div>
+    )}
     <div class="hero-text">
       <h1>We build robots. <span>And the people who build them.</span></h1>
       <p>Ctrl-Z is <i>FIRST</i> Robotics Competition Team 4096, a community team of high school students from Champaign-Urbana, Illinois, and 2023 world champions.</p>
@@ -42,9 +65,57 @@ const sponsors = await sponsorsInOrder();
   </section>
 </Base>
 
+<script>
+  // Fades to the next photo every 6 seconds. People who have "reduce motion"
+  // turned on keep the first photo unless they press a dot.
+  const slides = [...document.querySelectorAll<HTMLImageElement>('.hero .slide')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.hero .dot')];
+  if (slides.length > 1) {
+    let current = 0;
+    let timer: number | undefined;
+    const show = (n: number) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle('on', i === current);
+        if (i === current) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+        if (i === (current + 1) % slides.length) s.loading = 'eager'; // load the next one early
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('on', i === current);
+        d.setAttribute('aria-pressed', String(i === current));
+      });
+    };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => {
+      window.clearInterval(timer);
+      if (!reduceMotion) timer = window.setInterval(() => show(current + 1), 6000);
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+    slides[1].loading = 'eager';
+    start();
+  }
+</script>
+
 <style>
   .hero { position: relative; overflow: hidden; margin: -8px 0 40px; background: var(--blue); color: #fff; border: 0; }
-  .hero img { display: block; width: 100%; height: clamp(320px, 52vw, 520px); object-fit: cover; }
+  .slides { position: relative; height: clamp(320px, 52vw, 520px); }
+  .slide {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  .slide.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  .dots { position: absolute; top: 10px; right: 10px; display: flex; gap: 2px; z-index: 2; }
+  .dot {
+    width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .dot::before {
+    content: ''; width: 12px; height: 12px; border-radius: 50%;
+    background: hsl(0 0% 100% / 0.55); box-shadow: 0 0 0 1px hsl(212 100% 12% / 0.4);
+  }
+  .dot.on::before { background: #fff; }
   .hero-text {
     position: absolute; inset: auto 0 0 0; padding: 32px clamp(16px, 4vw, 40px);
     background: linear-gradient(to top, hsl(212 100% 12% / 0.92), hsl(212 100% 12% / 0.55) 70%, transparent);
@@ -55,7 +126,7 @@ const sponsors = await sponsorsInOrder();
   .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
   @media (max-width: 640px) {
     .hero-text { position: static; background: var(--blue); }
-    .hero img { height: 240px; }
+    .slides { height: 240px; }
   }
   .home-cols { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
   .home-cols aside h2:first-child { margin-top: 0; }
