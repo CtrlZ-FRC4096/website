@@ -14,8 +14,19 @@ const desc = description ?? 'Ctrl-Z is FIRST Robotics Competition Team 4096, a c
 const here = Astro.url.pathname;
 
 // The menu. Change it here and every page updates.
-const menu = [
-  { href: '/about/', label: 'About' },
+// `children` appear in a drop-down on computers, and indented on phones.
+type Item = { href: string; label: string; also?: string; children?: { href: string; label: string }[] };
+const menu: Item[] = [
+  {
+    href: '/about/',
+    label: 'About',
+    children: [
+      { href: '/about/join/', label: 'Join the team' },
+      { href: '/about/history/', label: 'History' },
+      { href: '/about/ctrl-y-ctrl-x/', label: 'Ctrl-Y & Ctrl-X' },
+      { href: '/first/', label: 'About FIRST' },
+    ],
+  },
   { href: '/robots/', label: 'Robots & Seasons', also: '/first/frc/' },
   { href: '/sponsors/', label: 'Sponsors' },
   { href: '/contact/', label: 'Contact' },
@@ -24,8 +35,11 @@ const menu = [
 ];
 const DONATE = 'https://www.paypal.com/us/fundraiser/charity/1966458';
 const REPO = 'https://github.com/CtrlZ-FRC4096/website';
-const isCurrent = (m: { href: string; also?: string }) =>
-  here === m.href || (m.href.startsWith('/') && m.href !== '/' && here.startsWith(m.href)) || (!!m.also && here.startsWith(m.also) && here !== m.also);
+const isCurrent = (m: Item) =>
+  here === m.href ||
+  (m.href.startsWith('/') && m.href !== '/' && here.startsWith(m.href)) ||
+  (!!m.also && here.startsWith(m.also) && here !== m.also) ||
+  !!m.children?.some((c) => here === c.href);
 ---
 <!doctype html>
 <html lang="en">
@@ -55,7 +69,20 @@ const isCurrent = (m: { href: string; also?: string }) =>
         </a>
         <details class="menu"><summary>Menu</summary></details>
         <nav class="nav" aria-label="Main">
-          {menu.map((m) => <a href={m.href} aria-current={isCurrent(m) ? 'page' : undefined}>{m.label}</a>)}
+          {menu.map((m) =>
+            m.children ? (
+              <div class="drop">
+                <a href={m.href} aria-current={isCurrent(m) ? 'page' : undefined} aria-haspopup="true">
+                  {m.label}<span class="caret" aria-hidden="true">▾</span>
+                </a>
+                <div class="drop-menu">
+                  {m.children.map((c) => <a href={c.href} aria-current={here === c.href ? 'page' : undefined}>{c.label}</a>)}
+                </div>
+              </div>
+            ) : (
+              <a href={m.href} aria-current={isCurrent(m) ? 'page' : undefined}>{m.label}</a>
+            ),
+          )}
           <a class="btn" href={DONATE}>Donate</a>
         </nav>
       </div>
