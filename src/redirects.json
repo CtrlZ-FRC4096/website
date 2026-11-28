@@ -7,5 +7,6 @@
   "/about/contact/": "/contact/",
   "/about/sitemap/": "/sitemap/",
   "/sponsors/doosan/": "/sponsors/",
-  "/sponsors/bayer-fund/": "/sponsors/"
+  "/sponsors/bayer-fund/": "/sponsors/",
+  "/robots/robot-2026/": "/robots/zerberus/"
 }

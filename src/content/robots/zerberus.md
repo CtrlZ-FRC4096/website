@@ -1,12 +1,12 @@
 ---
-name: "2026 Robot"
+name: "Zerberus"
 year: 2026
 image: "/images/robot-2026.jpg"
 season: "rebuilt-2026"
 ---
-Ctrl-Z's robot for the 2026 *Rebuilt* season. <!-- TODO: add the robot's name and a description. -->
+Zerberus is Ctrl-Z's robot for the 2026 *Rebuilt* season. <!-- TODO: add a description of the robot. -->
 
-The robot's code is on GitHub: [Robot-2026](https://github.com/CtrlZ-FRC4096/Robot-2026).
+Zerberus's code is on GitHub: [Robot-2026](https://github.com/CtrlZ-FRC4096/Robot-2026).
 
 Photo from [The Blue Alliance](https://www.thebluealliance.com/team/4096/2026).
 

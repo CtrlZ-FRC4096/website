@@ -25,6 +25,6 @@ In 2023, [Siren-Z](/robots/siren-z/) won the Central Illinois Regional, and the 
 
 In 2024, [Herme-Z](/robots/herme-z/) was a finalist at the Midwest Regional and competed in the Galileo Division at the Championship. In 2025, [Pozeidon](/robots/pozeidon/) ranked 7th at the Midwest Regional.
 
-In 2026, our [robot](/robots/robot-2026/) won the Miami Valley Regional in Cincinnati, along with the Autonomous Award, and won the Team Spirit Award at the Central Illinois Regional. At the Championship, we were finalists in the Archimedes Division, and Max W. received the *FIRST* Leadership Award. We also ranked 1st at the Illinois State Championship.
+In 2026, [Zerberus](/robots/zerberus/) won the Miami Valley Regional in Cincinnati, along with the Autonomous Award, and won the Team Spirit Award at the Central Illinois Regional. At the Championship, we were finalists in the Archimedes Division, and Max W. received the *FIRST* Leadership Award. We also ranked 1st at the Illinois State Championship.
 
 See every robot and season on our [Robots & Seasons](/robots/) page, and all of our results on [The Blue Alliance](https://www.thebluealliance.com/team/4096).
