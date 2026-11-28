@@ -1,6 +1,7 @@
 ---
 name: "Wagner Machine Co."
 order: 15
+level: "Bronze"
 url: "https://www.wagner-machine.com/"
 logo: "/images/wagner-machine-logo.png"
 ---

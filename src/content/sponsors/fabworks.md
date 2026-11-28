@@ -1,6 +1,7 @@
 ---
 name: "Fabworks"
 order: 16
+level: "Bronze"
 url: "https://www.fabworks.com/"
 logo: "/images/fabworks-logo.svg"
 ---

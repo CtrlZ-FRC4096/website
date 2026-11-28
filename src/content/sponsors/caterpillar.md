@@ -1,9 +1,9 @@
 ---
 order: 1
+level: "Platinum"
 name: "Caterpillar"
 url: "https://www.caterpillar.com/"
 logo: "/images/1000px-caterpillar_logo_svg.png"
-level: "Platinum"
 funded:
   - "eugene"
   - "frisbee-bot"

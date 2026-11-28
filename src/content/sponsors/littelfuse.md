@@ -1,6 +1,7 @@
 ---
 name: "Littelfuse"
 order: 3
+level: "Platinum"
 logo: "/images/littelfuse-logo.png"
 url: "https://www.littelfuse.com/"
 ---

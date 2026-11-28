@@ -1,6 +1,7 @@
 ---
 name: "Rotary Club"
 order: 5
+level: "Gold"
 url: "https://www.champaignrotary.org/"
 logo: "/images/rotary-logo.png"
 ---
