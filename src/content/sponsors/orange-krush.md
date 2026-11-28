@@ -1,6 +1,6 @@
 ---
-name: "Orange Krush"
+name: "Orange Krush Foundation"
 order: 13
 logo: "/images/orange-krush-foundation-logo.png"
 ---
-Thank you to Orange Krush for supporting Ctrl-Z!
+Thank you to the Orange Krush Foundation for supporting Ctrl-Z!
