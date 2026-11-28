@@ -57,11 +57,14 @@ Then describe the game underneath.
 
 ## Add or update a sponsor
 
-Copy any file in `src/content/sponsors/`. Put the logo in `public/images/`.
+Copy any file in `src/content/sponsors/`. Put the logo in `public/images/`
+(a PNG with a transparent or white background works best). Without a logo,
+the sponsor's name is shown instead.
 
 ```yaml
 ---
 name: "Company Name"
+order: 5               # where it appears in the list: 1 is first
 url: "https://company.example"
 logo: "/images/company-logo.png"
 level: "Gold"          # Platinum, Gold, Silver or Bronze (or leave this line out)

@@ -6,7 +6,7 @@ import { Content, frontmatter } from '../content/home.md';
 import { robotsNewestFirst, sponsorsInOrder } from '../lib/content';
 
 const robots = (await robotsNewestFirst()).slice(0, 4);
-const sponsors = (await sponsorsInOrder()).filter((s) => s.data.logo);
+const sponsors = await sponsorsInOrder();
 ---
 <Base title="Home" editPath="src/content/home.md">
   <section class="hero card">
@@ -33,7 +33,11 @@ const sponsors = (await sponsorsInOrder()).filter((s) => s.data.logo);
   <section class="sponsor-strip">
     <h2>Thank you to our sponsors</h2>
     <div class="logos">
-      {sponsors.map((s) => <a href={`/sponsors/${s.id}/`}><img src={s.data.logo} alt={s.data.name} loading="lazy" /></a>)}
+      {sponsors.map((s) => (
+        <a href={`/sponsors/${s.id}/`}>
+          {s.data.logo ? <img src={s.data.logo} alt={s.data.name} loading="lazy" /> : <span class="logo-name">{s.data.name}</span>}
+        </a>
+      ))}
     </div>
   </section>
 </Base>

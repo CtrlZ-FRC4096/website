@@ -12,7 +12,9 @@ const sponsors = await sponsorsInOrder();
   <div class="grid" style="margin-bottom: 32px">
     {sponsors.map((s) => (
       <a class="tile card" href={`/sponsors/${s.id}/`}>
-        <div class="pic contain">{s.data.logo && <img src={s.data.logo} alt="" loading="lazy" />}</div>
+        <div class="pic contain">
+          {s.data.logo ? <img src={s.data.logo} alt="" loading="lazy" /> : <span class="logo-name">{s.data.name}</span>}
+        </div>
         <div class="txt">{s.data.level && <span class="year">{s.data.level}</span>}<b>{s.data.name}</b></div>
       </a>
     ))}

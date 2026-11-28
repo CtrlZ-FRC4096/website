@@ -47,6 +47,8 @@ const sponsors = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/sponsors' }),
   schema: z.object({
     name: z.string(),
+    // Where the sponsor appears in lists: 1 is first. Sponsors without one go last.
+    order: z.number().int().optional(),
     url: z.string().url().optional(),
     logo: publicPath.optional(),
     level: z.enum(['Platinum', 'Gold', 'Silver', 'Bronze']).optional(),

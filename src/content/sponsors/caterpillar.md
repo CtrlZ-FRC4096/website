@@ -1,4 +1,5 @@
 ---
+order: 1
 name: "Caterpillar"
 url: "http://www.caterpillar.com/"
 logo: "/images/1000px-caterpillar_logo_svg.png"

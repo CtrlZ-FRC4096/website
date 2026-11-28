@@ -11,9 +11,9 @@ export async function seasonsNewestFirst() {
   return (await getCollection('seasons')).sort((a, b) => b.data.year - a.data.year);
 }
 
-const LEVELS = ['Platinum', 'Gold', 'Silver', 'Bronze'];
+// In the order set by each sponsor's `order` field.
 export async function sponsorsInOrder() {
-  const rank = (s: CollectionEntry<'sponsors'>) => (s.data.level ? LEVELS.indexOf(s.data.level) : LEVELS.length);
+  const rank = (s: CollectionEntry<'sponsors'>) => s.data.order ?? Infinity;
   return (await getCollection('sponsors')).sort((a, b) => rank(a) - rank(b) || a.data.name.localeCompare(b.data.name));
 }
 
