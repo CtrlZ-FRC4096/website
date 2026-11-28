@@ -1,6 +1,7 @@
 ---
 name: "Herme-Z"
 year: 2024
+image: "/images/herme-z-2024.jpg"
 season: "crescendo-2024"
 ---
 Herme-Z was Ctrl-Z's robot for the 2024 *Crescendo* season.

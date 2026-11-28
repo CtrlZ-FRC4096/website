@@ -1,6 +1,7 @@
 ---
 name: "Pozeidon"
 year: 2025
+image: "/images/pozeidon-2025.jpg"
 season: "reefscape-2025"
 ---
 Pozeidon was Ctrl-Z's robot for the 2025 *Reefscape* season.

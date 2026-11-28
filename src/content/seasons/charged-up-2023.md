@@ -1,6 +1,7 @@
 ---
 title: "Charged Up"
 year: 2023
+logo: "/images/charged-up-2023-logo.svg"
 ---
 In 2023, Ctrl-Z played *Charged Up* with [Siren-Z](/robots/siren-z/). The team's record in official matches was 31-16-1.
 

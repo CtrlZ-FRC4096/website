@@ -1,6 +1,7 @@
 ---
 title: "Destination: Deep Space"
 year: 2019
+logo: "/images/destination-deep-space-2019-logo.svg"
 ---
 In 2019, Ctrl-Z played *Destination: Deep Space* with [Saba-Z](/robots/saba-z/). The team's record in official matches was 12-22-0.
 

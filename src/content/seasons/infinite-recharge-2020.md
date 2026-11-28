@@ -1,6 +1,7 @@
 ---
 title: "Infinite Recharge"
 year: 2020
+logo: "/images/infinite-recharge-2020-logo.png"
 ---
 In 2020, Ctrl-Z played *Infinite Recharge* with [Krono-Z](/robots/krono-z/).
 
