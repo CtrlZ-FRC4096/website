@@ -2,9 +2,9 @@
    Use these variables instead of writing new colours. */
 :root {
   color-scheme: light dark;
-  --bg: hsl(214 20% 96%);
+  --bg: hsl(28 90% 93%);
   --surface: hsl(0 0% 100%);
-  --line: hsl(214 16% 86%);
+  --line: hsl(28 45% 82%);
   --ink: hsl(218 30% 13%);
   --muted: hsl(216 12% 40%);
   --blue: #0058a9;
@@ -24,7 +24,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: hsl(220 14% 8%);
+    --bg: hsl(24 30% 9%);
     --surface: hsl(220 13% 12%);
     --line: hsl(220 10% 26%);
     --ink: hsl(214 20% 92%);
