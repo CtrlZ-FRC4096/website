@@ -136,6 +136,11 @@ img { max-width: 100%; height: auto; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: 500; }
 
+.archived {
+  max-width: 46rem; margin: 0 0 1.5rem; padding: 12px 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--orange); color: var(--muted);
+}
+.archived b { color: var(--ink); }
 .edit { margin-top: 40px; font-size: 0.9rem; color: var(--muted); }
 .edit a { color: var(--muted); }
 

@@ -1,5 +1,6 @@
 ---
 title: "Probability"
+archived: true
 ---
 ## When will Ctrl-Z win a Chairman's Award?!
 

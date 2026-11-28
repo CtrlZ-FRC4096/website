@@ -15,6 +15,8 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
+    // true shows an "archived" notice at the top: the page is kept as a record but no longer kept up to date.
+    archived: z.boolean().default(false),
   }),
 });
 
@@ -38,8 +40,15 @@ const robots = defineCollection({
     year: z.number().int().optional(),
     tagline: z.string().optional(),
     image: publicPath.optional(),
-    // The season file's name, without .md: for example "power-up-2018"
-    season: reference('seasons').optional(),
+    // The season file's name, without .md: for example "power-up-2018".
+    // A robot that played more than one season can list them:
+    //   season:
+    //     - "infinite-recharge-2020"
+    //     - "infinite-recharge-at-home-2021"
+    season: z
+      .union([reference('seasons'), z.array(reference('seasons'))])
+      .optional()
+      .transform((s) => (s === undefined ? [] : Array.isArray(s) ? s : [s])),
   }),
 });
 

@@ -1,10 +1,8 @@
 ---
 title: "SYRA (archived)"
+archived: true
 description: "The Ctrl-Z Summer Youth Robotics Academy, a summer STEM camp the team ran for seven summers."
 ---
-> **SYRA isn't running right now.** This page is kept as a record of the camp.
-> For questions about Ctrl-Z outreach, email [contact@team4096.org](mailto:contact@team4096.org).
-
 ## Summer Youth Robotics Academy (SYRA)
 
 Ctrl-Z ran SYRA, a summer day camp for kids going into grades 4–7, for seven summers. The most recent camp was in 2024.

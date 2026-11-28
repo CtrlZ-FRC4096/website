@@ -1,5 +1,6 @@
 ---
 title: "WFFA Essay 2019 - Bob Smith"
+archived: true
 ---
 At the 2019 Central Illinois Regional, Ctrl-Z's mentor Bob Smith won the Woodie Flowers Finalist Award. Here's the essay that was used to nominate him!
 

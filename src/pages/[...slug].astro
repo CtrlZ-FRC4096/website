@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import { sourceOf } from '../lib/content';
 
 export async function getStaticPaths() {
-  const HAS_OWN_TEMPLATE = ['robots', 'sponsors', 'first/frc'];
+  const HAS_OWN_TEMPLATE = ['robots', 'sponsors'];
   const pages = await getCollection('pages');
   return pages
     .filter((p) => !HAS_OWN_TEMPLATE.includes(p.id))
@@ -20,7 +20,6 @@ const { Content } = await render(page);
 const children = pages
   .filter((p) => p.id.startsWith(page.id + '/') && !p.id.slice(page.id.length + 1).includes('/'))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
-if (page.id === 'first') children.push({ id: 'first/frc', data: { title: 'FRC seasons' } } as (typeof pages)[number]);
 
 // Breadcrumbs from the parent folders.
 const parts = page.id.split('/');
@@ -36,6 +35,12 @@ const crumbs = parts.slice(0, -1).map((_, i) => {
     </nav>
   )}
   <h1>{page.data.title}</h1>
+  {page.data.archived && (
+    <p class="archived">
+      <b>Archived page.</b> It's kept as a record of the team's past work and isn't kept up to date.
+      For anything current, email <a href="mailto:contact@team4096.org">contact@team4096.org</a>.
+    </p>
+  )}
   <div class="prose">
     <Content />
     {children.length > 0 && (

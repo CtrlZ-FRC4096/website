@@ -4,8 +4,8 @@ interface Props { robot: CollectionEntry<'robots'> }
 const { robot } = Astro.props;
 ---
 <a class="tile card" href={`/robots/${robot.id}/`}>
-  <div class="pic">
-    {robot.data.image && <img src={robot.data.image} alt="" loading="lazy" />}
+  <div class={robot.data.image ? 'pic' : 'pic contain'}>
+    {robot.data.image ? <img src={robot.data.image} alt="" loading="lazy" /> : <span class="logo-name">{robot.data.name}</span>}
   </div>
   <div class="txt">
     {robot.data.year && <span class="year">{robot.data.year}</span>}

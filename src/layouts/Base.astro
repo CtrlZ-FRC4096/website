@@ -16,9 +16,7 @@ const here = Astro.url.pathname;
 // The menu. Change it here and every page updates.
 const menu = [
   { href: '/about/', label: 'About' },
-  { href: '/robots/', label: 'Robots' },
-  { href: '/first/frc/', label: 'Seasons' },
-  { href: '/resources/', label: 'Resources' },
+  { href: '/robots/', label: 'Robots & Seasons', also: '/first/frc/' },
   { href: '/sponsors/', label: 'Sponsors' },
   { href: '/contact/', label: 'Contact' },
   { href: 'https://wiki.team4096.org/', label: 'Wiki' },
@@ -26,7 +24,8 @@ const menu = [
 ];
 const DONATE = 'https://squareup.com/market/illini-robotics';
 const REPO = 'https://github.com/CtrlZ-FRC4096/website';
-const isCurrent = (href: string) => here === href || (href !== '/' && here.startsWith(href));
+const isCurrent = (m: { href: string; also?: string }) =>
+  here === m.href || (m.href.startsWith('/') && m.href !== '/' && here.startsWith(m.href)) || (!!m.also && here.startsWith(m.also) && here !== m.also);
 ---
 <!doctype html>
 <html lang="en">
@@ -56,7 +55,7 @@ const isCurrent = (href: string) => here === href || (href !== '/' && here.start
         </a>
         <details class="menu"><summary>Menu</summary></details>
         <nav class="nav" aria-label="Main">
-          {menu.map((m) => <a href={m.href} aria-current={isCurrent(m.href) ? 'page' : undefined}>{m.label}</a>)}
+          {menu.map((m) => <a href={m.href} aria-current={isCurrent(m) ? 'page' : undefined}>{m.label}</a>)}
           <a class="btn" href={DONATE}>Donate</a>
         </nav>
       </div>

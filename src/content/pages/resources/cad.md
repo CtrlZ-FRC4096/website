@@ -1,5 +1,6 @@
 ---
 title: "CAD"
+archived: true
 ---
 Here are GrabCAD pages for public CAD resources developed by Ctrl-Z.
 

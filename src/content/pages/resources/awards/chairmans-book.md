@@ -1,5 +1,6 @@
 ---
 title: "Chairmans"
+archived: true
 ---
 Team 4096 would love to help other teams plan and execute their own chairmans presentations. Please feel free to contact the team with any questions at [chairmans@team4096.org](mailto:chairmans@team4096.org).
 

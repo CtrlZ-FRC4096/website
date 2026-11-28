@@ -101,6 +101,20 @@ title: "Awards"
 
 To put it in the main menu, ask a mentor to add it in `src/layouts/Base.astro`.
 
+## Archive a page
+
+When a page is out of date but worth keeping as a record (like SYRA or the
+old Resources pages), add `archived: true` under its title:
+
+```yaml
+---
+title: "Old Page"
+archived: true
+---
+```
+
+The page shows a note saying it is archived. Take it out of the menu too.
+
 ## Embedding videos and calendars
 
 Markdown files can include a YouTube or Google Calendar `<iframe>` pasted

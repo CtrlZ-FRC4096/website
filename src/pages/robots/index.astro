@@ -1,17 +1,75 @@
 ---
+// Robots & Seasons: one row per year, with that year's game and the robot
+// Ctrl-Z built for it. Both come from src/content/seasons/ and
+// src/content/robots/, so adding a file there adds it here.
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import RobotTile from '../../components/RobotTile.astro';
-import { robotsNewestFirst, sourceOf } from '../../lib/content';
+import { robotsNewestFirst, seasonsNewestFirst, sourceOf } from '../../lib/content';
 
 const intro = (await getEntry('pages', 'robots'))!;
 const { Content } = await render(intro);
 const robots = await robotsNewestFirst();
+const seasons = await seasonsNewestFirst();
+
+// Group by year. A robot belongs to its season's year, or its own year.
+type Row = { year: number; season?: (typeof seasons)[number]; robots: typeof robots };
+const rows = new Map<number, Row>();
+const row = (year: number) => rows.get(year) ?? rows.set(year, { year, robots: [] }).get(year)!;
+for (const s of seasons) row(s.data.year).season = s;
+const offseason: typeof robots = [];
+for (const r of robots) {
+  const years = seasons.filter((s) => r.data.season.some((x) => x.id === s.id)).map((s) => s.data.year);
+  if (!years.length && r.data.year) years.push(r.data.year);
+  if (years.length) years.forEach((y) => row(y).robots.push(r));
+  else offseason.push(r);
+}
+const years = [...rows.values()].sort((a, b) => b.year - a.year);
 ---
 <Base title={intro.data.title} editPath={sourceOf(intro)}>
   <h1>{intro.data.title}</h1>
   <div class="prose lede"><Content /></div>
-  <div class="grid">
-    {robots.map((robot) => <RobotTile robot={robot} />)}
-  </div>
+
+  <ol class="years">
+    {years.map(({ year, season, robots }) => (
+      <li class="year-row">
+        <h2 class="yr">{year}</h2>
+        <div class="pair">
+          {season ? (
+            <a class="tile card" href={`/first/frc/${season.id}/`}>
+              <div class="pic contain">
+                {season.data.logo ? <img src={season.data.logo} alt="" loading="lazy" /> : <span class="logo-name">{season.data.title}</span>}
+              </div>
+              <div class="txt"><span class="year">The game</span><b>{season.data.title}</b></div>
+            </a>
+          ) : (
+            <div class="tile card empty"><div class="txt"><span class="year">The game</span><span class="sub">No page for this game yet</span></div></div>
+          )}
+          {robots.length ? robots.map((robot) => <RobotTile robot={robot} />) : (
+            <div class="tile card empty"><div class="txt"><span class="year">Our robot</span><span class="sub">No page for this robot yet</span></div></div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  {offseason.length > 0 && (
+    <>
+      <h2>Off-season robots</h2>
+      <div class="grid">{offseason.map((robot) => <RobotTile robot={robot} />)}</div>
+    </>
+  )}
 </Base>
+
+<style>
+  .years { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .year-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 16px; align-items: start; }
+  .yr { margin: 0; font-size: 2.4rem; color: var(--orange-text); position: sticky; top: 12px; }
+  .pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .empty { justify-content: center; min-height: 120px; border-style: dashed; box-shadow: none; background: transparent; }
+  @media (max-width: 640px) {
+    .year-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .yr { position: static; font-size: 2rem; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 12px; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 title: "Scouting"
+archived: true
 ---
 ## Ctrl-Z Competition Scouting
 

@@ -11,11 +11,11 @@ export async function getStaticPaths() {
 
 const { season } = Astro.props;
 const { Content } = await render(season);
-const robots = (await getCollection('robots')).filter((r) => r.data.season?.id === season.id);
+const robots = (await getCollection('robots')).filter((r) => r.data.season.some((s) => s.id === season.id));
 const title = `${season.data.title} (${season.data.year})`;
 ---
 <Base title={title} editPath={sourceOf(season)}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/first/frc/">Seasons</a> ›</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/robots/">Robots &amp; Seasons</a> ›</nav>
   <h1>{title}</h1>
   <div class="split">
     <div class="prose">

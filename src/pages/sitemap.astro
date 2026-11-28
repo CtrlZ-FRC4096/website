@@ -16,7 +16,7 @@ const depth = (id: string) => id.split('/').length - 1;
     <h2>Pages</h2>
     <ul>
       <li><a href="/">Home</a></li>
-      {pages.map((p) => <li style={`margin-left:${depth(p.id) * 1.25}rem`}><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+      {pages.map((p) => <li style={`margin-left:${depth(p.id) * 1.25}rem`}><a href={`/${p.id}/`}>{p.data.title}</a>{p.data.archived && !/archived/i.test(p.data.title) && ' (archived)'}</li>)}
     </ul>
     <h2>Robots</h2>
     <ul>{robots.map((r) => <li><a href={`/robots/${r.id}/`}>{r.data.name}</a>{r.data.year && ` (${r.data.year})`}</li>)}</ul>
