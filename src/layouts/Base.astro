@@ -1,6 +1,7 @@
 ---
 // The frame around every page: header, menu and footer.
 import '../styles/global.css';
+import { robotsNewestFirst } from '../lib/content';
 
 interface Props {
   title: string;
@@ -12,6 +13,14 @@ const { title, description, editPath } = Astro.props;
 const fullTitle = title === 'Home' ? 'Ctrl-Z | FRC Team 4096' : `${title} | Ctrl-Z FRC Team 4096`;
 const desc = description ?? 'Ctrl-Z is FIRST Robotics Competition Team 4096, a community team of high school students from Champaign-Urbana, Illinois.';
 const here = Astro.url.pathname;
+
+const DONATE = 'https://www.paypal.com/us/fundraiser/charity/1966458';
+
+// The six newest robots, for the Robots & Seasons drop-down.
+const newestRobots = (await robotsNewestFirst()).slice(0, 6).map((r) => ({
+  href: `/robots/${r.id}/`,
+  label: r.data.year && !r.data.name.includes(String(r.data.year)) ? `${r.data.name} (${r.data.year})` : r.data.name,
+}));
 
 // The menu. Change it here and every page updates.
 // `children` appear in a drop-down on computers, and indented on phones.
@@ -27,13 +36,25 @@ const menu: Item[] = [
       { href: '/first/', label: 'About FIRST' },
     ],
   },
-  { href: '/robots/', label: 'Robots & Seasons', also: '/first/frc/' },
-  { href: '/sponsors/', label: 'Sponsors' },
+  {
+    href: '/robots/',
+    label: 'Robots & Seasons',
+    also: '/first/frc/',
+    children: [...newestRobots, { href: '/robots/', label: 'All robots & seasons →' }],
+  },
+  {
+    href: '/sponsors/',
+    label: 'Sponsors',
+    children: [
+      { href: '/sponsors/', label: 'Our sponsors' },
+      { href: '/sponsors/#support-ctrl-z', label: 'Become a sponsor' },
+      { href: DONATE, label: 'Donate' },
+    ],
+  },
   { href: '/contact/', label: 'Contact' },
   { href: 'https://wiki.team4096.org/', label: 'Wiki' },
   { href: 'https://app.team4096.org/', label: 'Team app' },
 ];
-const DONATE = 'https://www.paypal.com/us/fundraiser/charity/1966458';
 const REPO = 'https://github.com/CtrlZ-FRC4096/website';
 const isCurrent = (m: Item) =>
   here === m.href ||
