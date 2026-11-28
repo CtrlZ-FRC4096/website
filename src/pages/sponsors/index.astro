@@ -1,4 +1,6 @@
 ---
+// Each sponsor's logo links straight to their website. Sponsors without a
+// `url` link to their own page here instead.
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { sourceOf, sponsorsInOrder } from '../../lib/content';
@@ -11,7 +13,7 @@ const sponsors = await sponsorsInOrder();
   <h1>{intro.data.title}</h1>
   <div class="grid" style="margin-bottom: 32px">
     {sponsors.map((s) => (
-      <a class="tile card" href={`/sponsors/${s.id}/`}>
+      <a class="tile card" href={s.data.url ?? `/sponsors/${s.id}/`}>
         <div class="pic contain">
           {s.data.logo ? <img src={s.data.logo} alt="" loading="lazy" /> : <span class="logo-name">{s.data.name}</span>}
         </div>

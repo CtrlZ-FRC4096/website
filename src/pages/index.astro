@@ -34,7 +34,7 @@ const sponsors = await sponsorsInOrder();
     <h2>Thank you to our sponsors</h2>
     <div class="logos">
       {sponsors.map((s) => (
-        <a href={`/sponsors/${s.id}/`}>
+        <a href={s.data.url ?? `/sponsors/${s.id}/`}>
           {s.data.logo ? <img src={s.data.logo} alt={s.data.name} loading="lazy" /> : <span class="logo-name">{s.data.name}</span>}
         </a>
       ))}
