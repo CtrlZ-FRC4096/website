@@ -13,6 +13,9 @@ hero:
   - image: "/images/2026-match.jpg"
     alt: "Ctrl-Z's 2026 robot, full of yellow balls, shooting during a Rebuilt match"
     focus: "center 75%"
+  - image: "/images/team-cheering.jpg"
+    alt: "Ctrl-Z students in orange shirts cheering in the stands, holding up big 4096 Z letters"
+    focus: "center 45%"
 ---
 ## Ctrl-Z Wins the FIRST Championship!
 
