@@ -60,7 +60,7 @@ const sponsors = defineCollection({
     order: z.number().int().optional(),
     url: z.string().url().optional(),
     logo: publicPath.optional(),
-    level: z.enum(['Platinum', 'Gold', 'Silver', 'Bronze']).optional(),
+    level: z.enum(['Platinum', 'Gold', 'Silver', 'Bronze', 'Partner']).optional(),
     // Robot file names, without .md
     funded: z.array(reference('robots')).default([]),
   }),

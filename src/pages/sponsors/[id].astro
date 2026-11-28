@@ -16,7 +16,7 @@ const robots = (await getEntries(sponsor.data.funded)).sort((a, b) => (a.data.ye
 <Base title={sponsor.data.name} editPath={sourceOf(sponsor)}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/sponsors/">Sponsors</a> ›</nav>
   <h1>{sponsor.data.name}</h1>
-  {sponsor.data.level && <p class="lede">{sponsor.data.level} sponsor</p>}
+  {sponsor.data.level && <p class="lede">{sponsor.data.level === 'Partner' ? 'Partner' : `${sponsor.data.level} sponsor`}</p>}
   <div class="split">
     <div class="prose">
       <Content />

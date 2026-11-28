@@ -67,7 +67,7 @@ name: "Company Name"
 order: 5               # where it appears in the list: 1 is first
 url: "https://company.example"
 logo: "/images/company-logo.png"
-level: "Gold"          # Platinum, Gold, Silver or Bronze (or leave this line out)
+level: "Gold"          # Platinum, Gold, Silver, Bronze or Partner (or leave this line out)
 funded:                # robots they helped pay for (file names, without .md)
   - "my-robot"
 ---

@@ -1,5 +1,6 @@
 ---
 order: 18
+level: "Partner"
 name: "Illini Robotics"
 url: "https://www.illinirobotics.org/"
 logo: "/images/illini_robotics.png"
