@@ -5,7 +5,7 @@ title: "History"
 
 In 2011, a handful of parents involved in local *FIRST* events came to the rescue of Champaign's FLL Qualifier after sponsor funding was pulled. These parents formed Illini Robotics, a non-profit whose first mission was to run events for local FLL teams. After some funding from JCPenney through Illinois 4-H, Illini Robotics' mission grew to include starting an FRC team: Ctrl-Z!
 
-Ctrl-Z was founded in 2011 by passionate students, parents and college mentors. We started as FTC Team 5203, Brains on Bots, before moving to FRC for the 2012 season. Since then, Ctrl-Z has grown into an award-winning team of 45 students from 9 area schools, supported by coaches, mentors and parents.
+Ctrl-Z was founded in 2011 by passionate students, parents and college mentors. We started as FTC Team 5203, Brains on Bots, before moving to FRC for the 2012 season. Since then, Ctrl-Z has grown into an award-winning team of 45 students from 10 area schools, supported by coaches, mentors and parents.
 
 ## 2012–2018
 

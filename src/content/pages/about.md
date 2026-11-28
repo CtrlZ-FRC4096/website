@@ -5,7 +5,7 @@ title: "About Us"
 
 ## Who We Are
 
-Team 4096, Ctrl-Z, is a growing *[FIRST](/first/)* Robotics Competition (FRC) team from Champaign County in Illinois. Founded in 2011 by passionate students, parent and college mentors. Our 34 students come from 9 different highschools in Champaign, Urbana, and the surrounding area, making up a unique and diverse group of 8th through 12th graders. Today, the team operates in downtown Champaign as part of CS+X, a local maker space initiative in downtown Champaign, Illinois!
+Team 4096, Ctrl-Z, is a growing *[FIRST](/first/)* Robotics Competition (FRC) team from Champaign County in Illinois. Founded in 2011 by passionate students, parent and college mentors. Our 45 students come from 10 different schools in Champaign, Urbana, and the surrounding area, making up a unique and diverse group of 8th through 12th graders. Today, the team operates in downtown Champaign as part of CS+X, a local maker space initiative in downtown Champaign, Illinois!
 
 ## What We Do
 
