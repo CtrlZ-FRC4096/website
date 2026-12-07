@@ -3,7 +3,7 @@ title: "Ctrl-Y & Ctrl-X"
 ---
 ![Ctrl-Y robot, number 12971, on an FTC field](/images/img_1453.jpg)
 
-Ctrl-Y (*FIRST* Tech Challenge Team 12971) and Ctrl-X (FTC Team 15042) are Ctrl-Z's FTC sister teams in Champaign-Urbana. Like Ctrl-Z, they are part of [Illini Robotics](https://illinirobotics.org/), and Ctrl-Z supports both teams as their parent team.
+Ctrl-Y (*FIRST* Tech Challenge Team 12971) and Ctrl-X (FTC Team 15042) are FTC teams in Champaign-Urbana that were started by Ctrl-Z. Like Ctrl-Z, they are part of [Illini Robotics](https://illinirobotics.org/).
 
 **Visit the Ctrl-Y & Ctrl-X website: [ftc.ctrlyrobotics.org](https://ftc.ctrlyrobotics.org/home)**
 
@@ -27,8 +27,6 @@ Students in grades 7–12 who are interested in mechanical design, programming, 
 ## Learn more
 
 - [Ctrl-Y & Ctrl-X website](https://ftc.ctrlyrobotics.org/home): team members, season pages and engineering portfolios
-- [A beginner's guide to FTC](https://ftc.ctrlyrobotics.org/a-beginners-guide-to-ftc)
-- [Ctrl-Y's sponsors](https://ftc.ctrlyrobotics.org/sponsors)
 - Match results for [Ctrl-Y](https://ftcscout.org/teams/12971) and [Ctrl-X](https://ftcscout.org/teams/15042) on FTCScout
 - Instagram: [@team12971](https://www.instagram.com/team12971/)
 - Email: [ctrlyrobotics@gmail.com](mailto:ctrlyrobotics@gmail.com)
