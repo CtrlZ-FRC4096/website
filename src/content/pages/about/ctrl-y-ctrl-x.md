@@ -1,14 +1,34 @@
 ---
 title: "Ctrl-Y & Ctrl-X"
 ---
-![](/images/img_1453.jpg)
+![Ctrl-Y robot, number 12971, on an FTC field](/images/img_1453.jpg)
 
-FTC Teams 12971 Ctrl-Y and 15042 Ctrl-X were started by Ctrl-Z in 2017 and 2018 respectively. The two teams together have about fifteen students who are in grades 7th - 9th. In the 2018-2019 season, both Ctrl-Y & Ctrl-X compete in the Illinois Central East League with 15 other teams, ran by FIRST Illinois Robotics. Ctrl-Z students and coaches work with these students to help them design, build, program, and compete with their robot each year. If you, or someone you know, is interested in joining the team, email [contact@team4096.org](mailto:contact@team4096.org) to learn more!
+Ctrl-Y (*FIRST* Tech Challenge Team 12971) and Ctrl-X (FTC Team 15042) are Ctrl-Z's FTC sister teams in Champaign-Urbana. Like Ctrl-Z, they are part of [Illini Robotics](https://illinirobotics.org/), and Ctrl-Z supports both teams as their parent team.
 
-Their 2018 league meets are
+**Visit the Ctrl-Y & Ctrl-X website: [ftc.ctrlyrobotics.org](https://ftc.ctrlyrobotics.org/home)**
 
--   Saturday, November 10th in Champaign, IL
--   Saturday, December 8th in Decatur, IL
--   Saturday, January 19th in Bloomington, IL
+## About the teams
 
-Their league combines with Illinois Southern league in the league championship which is on Saturday, February 9th in Troy, IL! See Ctrl-Y's results [here](https://theorangealliance.org/teams/12971) and Ctrl-X's [here](https://theorangealliance.org/teams/15042)! For more information, check out [FIRST Illinois Robotics' website](https://www.firstillinoisrobotics.org/ftc)!
+*FIRST* Tech Challenge is for students in grades 7–12. Teams design, build and program a smaller robot to compete in each season's game, and they document their work in an engineering portfolio.
+
+- **Ctrl-Y (12971)** was started by Ctrl-Z in 2017, during the *Relic Recovery* season. It has competed at the Illinois State Championship several times and mentors the students on Ctrl-X.
+- **Ctrl-X (15042)** started in 2018. It merged into Ctrl-Y during the remote 2020 season and restarted in 2025 as interest in FTC grew.
+
+The two teams share shop space, mentors and resources, but each team develops its own ideas and its own robot. Both compete in the South-Central League run by [FIRST Illinois Robotics](https://www.firstillinoisrobotics.org/ftc).
+
+## In the community
+
+Ctrl-Y and Ctrl-X bring their robots to STEM camps and local events to show what they have built and to teach people about *FIRST* and FTC. To ask for a demo or a visit, email [ctrlyrobotics@gmail.com](mailto:ctrlyrobotics@gmail.com).
+
+## Join or mentor
+
+Students in grades 7–12 who are interested in mechanical design, programming, or business and marketing can apply on the [Ctrl-Y involvement page](https://ftc.ctrlyrobotics.org/home/involvement-opportunities), which also has a form for adults who want to mentor.
+
+## Learn more
+
+- [Ctrl-Y & Ctrl-X website](https://ftc.ctrlyrobotics.org/home): team members, season pages and engineering portfolios
+- [A beginner's guide to FTC](https://ftc.ctrlyrobotics.org/a-beginners-guide-to-ftc)
+- [Ctrl-Y's sponsors](https://ftc.ctrlyrobotics.org/sponsors)
+- Match results for [Ctrl-Y](https://ftcscout.org/teams/12971) and [Ctrl-X](https://ftcscout.org/teams/15042) on FTCScout
+- Instagram: [@team12971](https://www.instagram.com/team12971/)
+- Email: [ctrlyrobotics@gmail.com](mailto:ctrlyrobotics@gmail.com)
