@@ -19,9 +19,9 @@ title: "FRC"
     
 -   Earn a place in the World Championship
     
--   Qualify for over $20 million in college [scholarships](http://www.usfirst.org/aboutus/scholarships)
+-   Qualify for over $20 million in college [scholarships](https://www.firstinspires.org/resources/library/scholarships)
     
 
-From FRC [website](http://www.usfirst.org/roboticsprograms/frc).
+From FRC [website](https://www.firstinspires.org/programs/frc/).
 
 See every game Ctrl-Z has played, and the robot we built for it, on [Robots & Seasons](/robots/).
