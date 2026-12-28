@@ -79,6 +79,10 @@ Edit `src/content/home.md`. Put the newest news at the top as a
 `## Heading` with a paragraph or two under it. Take down old news (like
 camp dates that have passed) when you add new news.
 
+The slideshow, the season results and the "Join Ctrl-Z" box are the fields
+between the `---` lines at the top of the same file. Update `season` once a
+year, when the new season's results are in.
+
 ## Add a picture to any page
 
 Put the file in `public/images/`, then in the Markdown:
