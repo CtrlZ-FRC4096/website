@@ -1,5 +1,6 @@
 ---
-// The home page. News and the intro text live in src/content/home.md.
+// The home page. All of its words and pictures live in src/content/home.md,
+// except the headline. Robots and sponsors come from their own files.
 import Base from '../layouts/Base.astro';
 import RobotTile from '../components/RobotTile.astro';
 import { Content, frontmatter } from '../content/home.md';
@@ -17,52 +18,87 @@ const tiers = [...levels, undefined]
   }))
   .filter((t) => t.sponsors.length > 0);
 
-// Slideshow pictures from home.md: a list of { image, alt, focus? }.
-type Slide = { image: string; alt?: string; focus?: string };
-const raw: string | Slide[] | undefined = frontmatter.hero;
-const slides: Slide[] = !raw ? [] : typeof raw === 'string' ? [{ image: raw }] : raw;
+type Picture = { image: string; alt: string; focus?: string };
+type Season = Picture & {
+  heading: string; text: string; link: string; linkText: string;
+  results: { result: string; event: string; note?: string }[];
+};
+type Join = Picture & { heading: string; text: string };
+const { hero, season, join } = frontmatter as unknown as { hero: Picture[]; season: Season; join: Join };
+const focus = (p: Picture) => (p.focus ? `object-position: ${p.focus}` : undefined);
 ---
 <Base title="Home" editPath="src/content/home.md">
-  <section class="hero card" aria-roledescription="slideshow" aria-label="Team photos">
-    <div class="slides">
-      {slides.map((s, i) => (
+  <section class="hero">
+    <div class="slides" role="group" aria-roledescription="slideshow" aria-label="Team photos">
+      {hero.map((s, i) => (
         <img
           class={i === 0 ? 'slide on' : 'slide'}
           src={s.image}
-          alt={s.alt ?? 'Ctrl-Z team photo'}
-          style={s.focus ? `object-position: ${s.focus}` : undefined}
+          alt={s.alt}
+          style={focus(s)}
           loading={i === 0 ? 'eager' : 'lazy'}
           aria-hidden={i === 0 ? undefined : 'true'}
         />
       ))}
+      {hero.length > 1 && (
+        <div class="controls" hidden>
+          <button type="button" class="pause">Pause</button>
+          {hero.map((_, i) => (
+            <button type="button" class="dot" aria-label={`Show photo ${i + 1} of ${hero.length}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>
+          ))}
+        </div>
+      )}
     </div>
-    {slides.length > 1 && (
-      <div class="dots">
-        {slides.map((s, i) => (
-          <button type="button" class={i === 0 ? 'dot on' : 'dot'} aria-label={`Show photo ${i + 1} of ${slides.length}`} aria-pressed={i === 0 ? 'true' : 'false'}></button>
-        ))}
+    <!-- Made to look like the bumper on our robots: blue, with the team number in white. -->
+    <div class="bumper">
+      <span class="number" aria-hidden="true">4096</span>
+      <div>
+        <h1>We build robots. And the people who build them.</h1>
+        <p>Ctrl-Z is <i>FIRST</i> Robotics Competition Team 4096, a community team of high school students from Champaign-Urbana, Illinois, and 2023 world champions.</p>
+        <p class="ctas">
+          <a class="btn" href="/about/join/">Join the team</a>
+          <a class="btn ghost" href="/sponsors/#support-ctrl-z">Support us</a>
+        </p>
       </div>
-    )}
-    <div class="hero-text">
-      <h1>We build robots. <span>And the people who build them.</span></h1>
-      <p>Ctrl-Z is <i>FIRST</i> Robotics Competition Team 4096, a community team of high school students from Champaign-Urbana, Illinois, and 2023 world champions.</p>
-      <p class="ctas">
-        <a class="btn" href="/about/join/">Join the team</a>
-        <a class="btn ghost" href="/sponsors/">Support us</a>
-      </p>
     </div>
   </section>
 
-  <div class="home-cols">
-    <div class="prose"><Content /></div>
-    <aside>
-      <h2>Our robots</h2>
-      <div class="grid">{robots.map((robot) => <RobotTile robot={robot} />)}</div>
-      <p><a href="/robots/">See every robot →</a></p>
-    </aside>
-  </div>
+  <section class="season">
+    <div>
+      <h2>{season.heading}</h2>
+      <p>{season.text}</p>
+      <dl>
+        {season.results.map((r) => (
+          <div>
+            <dt>{r.event}</dt>
+            <dd class="result">{r.result}</dd>
+            {r.note && <dd class="note">{r.note}</dd>}
+          </div>
+        ))}
+      </dl>
+      <p><a href={season.link}>{season.linkText}</a></p>
+    </div>
+    <img src={season.image} alt={season.alt} style={focus(season)} loading="lazy" />
+  </section>
 
-  <section class="sponsor-strip">
+  <section>
+    <h2>Our robots</h2>
+    <div class="grid robots">{robots.map((robot) => <RobotTile robot={robot} />)}</div>
+    <p><a href="/robots/">See every robot and season</a></p>
+  </section>
+
+  <section class="join">
+    <img src={join.image} alt={join.alt} style={focus(join)} loading="lazy" />
+    <div>
+      <h2>{join.heading}</h2>
+      <p>{join.text}</p>
+      <a class="btn" href="/about/join/">How to join</a>
+    </div>
+  </section>
+
+  <section class="news prose"><Content /></section>
+
+  <section>
     <h2>Thank you to our sponsors</h2>
     {tiers.map((t) => (
       <div class={`logos ${t.cls}`}>
@@ -73,77 +109,136 @@ const slides: Slide[] = !raw ? [] : typeof raw === 'string' ? [{ image: raw }] :
         ))}
       </div>
     ))}
+    <p><a href="/sponsors/#support-ctrl-z">Become a sponsor</a></p>
   </section>
 </Base>
 
 <script>
-  // Fades to the next photo every 6 seconds. People who have "reduce motion"
-  // turned on keep the first photo unless they press a dot.
-  const slides = [...document.querySelectorAll<HTMLImageElement>('.hero .slide')];
-  const dots = [...document.querySelectorAll<HTMLButtonElement>('.hero .dot')];
-  if (slides.length > 1) {
+  // Fades to the next photo every 6 seconds until someone presses Pause.
+  // People who have "reduce motion" turned on start with it paused.
+  const slides = [...document.querySelectorAll<HTMLImageElement>('.slide')];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dot')];
+  const controls = document.querySelector<HTMLElement>('.controls');
+  const pause = document.querySelector<HTMLButtonElement>('.pause');
+  if (controls && pause) {
     let current = 0;
     let timer: number | undefined;
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const show = (n: number) => {
-      current = (n + slides.length) % slides.length;
+      current = n % slides.length;
       slides.forEach((s, i) => {
         s.classList.toggle('on', i === current);
         if (i === current) s.removeAttribute('aria-hidden');
         else s.setAttribute('aria-hidden', 'true');
-        if (i === (current + 1) % slides.length) s.loading = 'eager'; // load the next one early
       });
-      dots.forEach((d, i) => {
-        d.classList.toggle('on', i === current);
-        d.setAttribute('aria-pressed', String(i === current));
-      });
+      slides[(current + 1) % slides.length].loading = 'eager'; // load the next one early
+      dots.forEach((d, i) => d.setAttribute('aria-pressed', String(i === current)));
     };
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const start = () => {
       window.clearInterval(timer);
-      if (!reduceMotion) timer = window.setInterval(() => show(current + 1), 6000);
+      if (playing) timer = window.setInterval(() => show(current + 1), 6000);
+      pause.textContent = playing ? 'Pause' : 'Play';
     };
+    pause.addEventListener('click', () => { playing = !playing; start(); });
     dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-    slides[1].loading = 'eager';
+    controls.hidden = false;
+    show(0);
     start();
   }
 </script>
 
 <style>
-  .hero { position: relative; overflow: hidden; margin: -8px 0 40px; background: var(--blue); color: #fff; border: 0; }
-  .slides { position: relative; height: clamp(320px, 52vw, 520px); }
+  section { margin-top: clamp(48px, 7vw, 80px); }
+  h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 0 0 0.75rem; }
+
+  /* The photo and bumper reach the edges of the white panel. The numbers
+     cancel out the padding of .page in global.css. */
+  .hero { margin: -32px -20px 0; }
+  .slides {
+    position: relative; height: clamp(230px, 46vw, 520px); overflow: hidden;
+    background: var(--blue); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
   .slide {
     position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
     opacity: 0; transition: opacity 1s ease;
   }
   .slide.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
-  .dots { position: absolute; top: 10px; right: 10px; display: flex; gap: 2px; z-index: 2; }
-  .dot {
-    width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer;
-    display: grid; place-items: center;
+  .controls {
+    position: absolute; right: 0; bottom: 0; display: flex; align-items: center; padding: 0 6px;
+    background: var(--blue); color: var(--on-blue); border-top-left-radius: var(--radius);
   }
-  .dot::before {
-    content: ''; width: 12px; height: 12px; border-radius: 50%;
-    background: hsl(0 0% 100% / 0.55); box-shadow: 0 0 0 1px hsl(212 100% 12% / 0.4);
+  .controls[hidden] { display: none; }
+  .controls button { min-width: 32px; height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .controls .pause { width: 4rem; font-size: 0.95rem; font-weight: 600; }
+  .dot { display: grid; place-items: center; }
+  .dot::before { content: ''; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; }
+  .dot[aria-pressed='true']::before { background: currentColor; }
+  .bumper {
+    background: var(--blue); color: var(--on-blue);
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+    gap: clamp(28px, 4vw, 56px); padding: 32px 40px 36px;
   }
-  .dot.on::before { background: #fff; }
-  .hero-text {
-    position: absolute; inset: auto 0 0 0; padding: 32px clamp(16px, 4vw, 40px);
-    background: linear-gradient(to top, hsl(212 100% 12% / 0.92), hsl(212 100% 12% / 0.55) 70%, transparent);
+  .number {
+    font-family: var(--display); font-weight: 700; line-height: 0.8;
+    font-size: clamp(7rem, 13vw, 9.5rem); letter-spacing: -0.01em;
   }
-  .hero h1 { max-width: 22ch; margin: 0 0 0.5rem; }
-  .hero h1 span { color: #ffb36b; display: block; }
-  .hero p { max-width: 46rem; margin: 0 0 1rem; font-size: 1.1rem; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-  @media (max-width: 640px) {
-    .hero-text { position: static; background: var(--blue); }
-    .slides { height: 240px; }
+  .bumper h1 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  .bumper p { margin: 0 0 1rem; }
+  .bumper .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+  .hero :focus-visible { outline-color: #fff; }
+  @media (min-width: 900px) { .hero { margin: -40px -40px 0; } }
+  @media (max-width: 760px) {
+    .bumper { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px 20px 28px; }
+    .number { font-size: 6.5rem; }
   }
-  .home-cols { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
-  .home-cols aside h2:first-child { margin-top: 0; }
-  .home-cols aside .grid { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 860px) { .home-cols { grid-template-columns: minmax(0, 1fr); } }
-  .sponsor-strip { margin-top: 48px; }
+
+  .season { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); }
+  .season > img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; border-radius: var(--radius); }
+  .season p { margin: 0; }
+  .season dl { margin: 20px 0; }
+  .season dl > div {
+    display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 16px;
+    padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .season dd { margin: 0; }
+  .season dt { grid-column: 2; grid-row: 1; font-weight: 600; }
+  .season .note { grid-column: 2; color: var(--muted); }
+  .season .result {
+    grid-column: 1; grid-row: 1 / span 2; color: var(--orange-text);
+    font-family: var(--display); font-weight: 700; font-size: 1.9rem; line-height: 1.05;
+  }
+
+  @media (max-width: 480px) {
+    .season dl > div { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 12px; }
+    .season .result { font-size: 1.5rem; }
+  }
+
+  .robots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .join {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    background: var(--blue-soft); border-radius: var(--radius); overflow: hidden;
+  }
+  .join img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+  .join > div { padding: clamp(20px, 4vw, 40px); align-self: center; }
+  .join p { margin: 0 0 1.25rem; }
+
+  .news :global(h2:not(:first-child)) { margin-top: 2.5rem; }
+  /* On a computer the text runs in two columns, the second heading starting the second one. */
+  @media (min-width: 900px) {
+    .news { max-width: none; columns: 2; column-gap: 48px; }
+    .news :global(h2) { break-after: avoid; }
+    .news :global(h2:nth-of-type(2)) { break-before: column; margin-top: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .season, .join { grid-template-columns: minmax(0, 1fr); }
+    .season > img { height: auto; aspect-ratio: 16 / 9; min-height: 0; order: -1; }
+    .join img { height: auto; aspect-ratio: 16 / 9; min-height: 0; }
+    .robots { grid-template-columns: 1fr 1fr; }
+  }
+
   /* Higher sponsor levels get bigger tiles and logos. --w is the tile's
      usual width, --max its widest, --h the tallest a logo can be. */
   .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 16px; }
